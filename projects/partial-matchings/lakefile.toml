@@ -1,0 +1,11 @@
+name = "partial-matchings"
+version = "0.1.0"
+defaultTargets = ["PartialMatchings"]
+
+[leanOptions]
+warningAsError = true
+
+[[lean_lib]]
+name = "PartialMatchings"
+roots = ["PartialMatchings", "Phase", "Bicolor", "LayerTest", "PriceCheck", "ConflictCheck", "FrontierCheck", "TwoInputs", "TernaryCheck", "ProbeTable", "Stability"]
+globs = ["PartialMatchings", "Phase.+", "Bicolor.+", "LayerTest", "PriceCheck", "ConflictCheck", "FrontierCheck", "TwoInputs", "TernaryCheck", "ProbeTable", "Stability"]

@@ -1,0 +1,4 @@
+* text=auto eol=lf
+*.lean text eol=lf
+*.md text eol=lf
+lean-toolchain text eol=lf
