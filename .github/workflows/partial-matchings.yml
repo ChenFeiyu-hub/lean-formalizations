@@ -1,0 +1,52 @@
+name: Partial matchings
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'projects/partial-matchings/**'
+      - '.github/workflows/partial-matchings.yml'
+  pull_request:
+    paths:
+      - 'projects/partial-matchings/**'
+      - '.github/workflows/partial-matchings.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Build and audit proofs
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Scan proof sources
+        working-directory: projects/partial-matchings
+        run: |
+          python3 - <<'PY'
+          import pathlib, re
+          deny = re.compile(r'(?<![\w.])(sorry|admit|axiom|sorryAx|native_decide|unsafe|implemented_by|extern|ofReduceBool|ofReduceNat)(?!\w)')
+          for path in pathlib.Path('.').rglob('*.lean'):
+              if '.lake' in path.parts:
+                  continue
+              if len(path.parts) > 1 and (len(path.parts) != 2 or path.parts[0] not in {'Bicolor', 'Phase'}):
+                  raise SystemExit(f'{path} falls outside the audited directories')
+              for n, line in enumerate(path.read_text(encoding='utf-8').splitlines(), 1):
+                  if deny.search(line):
+                      raise SystemExit(f'Unexpected declaration or proof shortcut in {path} at line {n}')
+          PY
+      - name: Build pinned Lake package
+        uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1
+        with:
+          lake-package-directory: projects/partial-matchings
+          auto-config: false
+          build: true
+          use-github-cache: false
+          use-mathlib-cache: false
+      - name: Check module coverage and axiom dependencies
+        working-directory: projects/partial-matchings
+        run: lake env lean -DwarningAsError=true Audit.lean
