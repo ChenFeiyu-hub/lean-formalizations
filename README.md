@@ -1,29 +1,33 @@
 # Lean formalizations
 
-Selected proofs and computational certificates for work by Feiyu Chen.
-Each project is a self-contained Lake package with a pinned Lean version.
-Use the project directory as your editor workspace.
+Formal proofs and reproducible calculations for work by Feiyu Chen.
 
-| Project | Main results in Lean | Version |
-| --- | --- | --- |
-| [Completing Two Partial Matchings across a Cut](projects/partial-matchings/) | Minimum cost at 2:3:5, optimal layers, labelled counts and prescribed partners | Lean 4.19.0 |
+## [Reversals of commutator counts in symmetric groups](projects/commutator-reversals/)
 
-## Reproduce a proof
+For a fixed permutation, count the ordered pairs that have it as
+commutator. How often does deleting the shortest allowed cycle length
+reverse a comparison with a fixed target?
 
-Install [Elan](https://github.com/leanprover/elan) or the project's exact Lean toolchain.
-For the partial matching project, run the following from the repository root.
+The [Lean 4.19.0 project](projects/commutator-reversals/) covers the
+character formula, the least dimension of a distinguishing trace, finite
+examples, arithmetic clusters, a criterion for convergence of the count
+law, rigorous bounds on the limiting percentages and finite sampling
+bounds for period recovery. The
+[proof guide](projects/commutator-reversals/GUIDE.md) separates the
+results proved in Lean from the analytic hypotheses and runtime checks.
+
+Open the project directory as the Lake workspace. With
+[Elan](https://github.com/leanprover/elan) installed, run
 
 ```sh
-cd projects/partial-matchings
+cd projects/commutator-reversals
+lake exe cache get
 lake build
 lake env lean -DwarningAsError=true Audit.lean
 ```
 
-The [proof guide](projects/partial-matchings/README.md) maps the manuscript to declarations
-and lists the mathematical hypotheses that remain outside the formalization.
-For a reproducible citation, record the project path and the full Git commit ID.
+The [verification workflow](.github/workflows/commutator-reversals.yml)
+uses a smaller mathlib cache download and builds the examples in stages.
 
-## License
-
-The code and accompanying documentation in this repository use the [MIT License](LICENSE).
+The code and documentation are distributed under the [MIT License](LICENSE).
 The manuscript is distributed separately.

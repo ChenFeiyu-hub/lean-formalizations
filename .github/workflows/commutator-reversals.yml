@@ -1,0 +1,70 @@
+name: Commutator reversals
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'projects/commutator-reversals/**'
+      - '.github/workflows/commutator-reversals.yml'
+  pull_request:
+    paths:
+      - 'projects/commutator-reversals/**'
+      - '.github/workflows/commutator-reversals.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Build and audit proofs
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    defaults:
+      run:
+        working-directory: projects/commutator-reversals
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Check source coverage and proof shortcuts
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          deny = re.compile(r'(?<![\w.])(sorry|admit|axiom|sorryAx|native_decide|unsafe|implemented_by|extern|ofReduceBool|ofReduceNat)(?!\w)')
+          for path in Path('.').rglob('*.lean'):
+              if '.lake' in path.parts:
+                  continue
+              if path.parent.as_posix() not in {'.', 'Reversals', 'Reversals/Base'}:
+                  raise SystemExit(f'{path} is outside the audited directories')
+              for i, line in enumerate(path.read_text(encoding='utf-8').splitlines(), 1):
+                  if deny.search(line):
+                      raise SystemExit(f'Check proof source {path} line {i}')
+          PY
+      - name: Install the pinned Lean toolchain
+        uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1
+        with:
+          lake-package-directory: projects/commutator-reversals
+          auto-config: false
+          build: false
+          use-github-cache: false
+          use-mathlib-cache: false
+      - name: Get cache for the imported mathlib modules
+        shell: bash
+        run: |
+          mapfile -t roots < <(awk '/^import Mathlib\./ {print $2}' Reversals/*.lean Reversals/Base/*.lean | sort -u)
+          test "${#roots[@]}" -gt 0
+          lake exe cache get "${roots[@]}"
+      - name: Build general proofs and arithmetic bounds
+        run: lake build Reversals.Core Reversals.Numbers recheck
+      - name: Check small tables and degree 141
+        run: lake build Reversals.Check25 Reversals.Extremizers Reversals.Check141
+      - name: Check degree 211 and the full package
+        run: lake build
+      - name: Audit every project module
+        run: lake env lean -DwarningAsError=true Audit.lean
+      - name: Cross-check the small tables
+        run: |
+          lake exe recheck
+          python3 check_values.py
