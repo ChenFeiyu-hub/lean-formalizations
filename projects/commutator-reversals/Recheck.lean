@@ -9,15 +9,23 @@ Running the executable does not add a declaration to the proof library.
 
 open Reversals Reversals.Examples
 
+/-- Keep the degree as a runtime argument. Otherwise the compiler can
+lift the entire census to a closed value initialized before main, even
+on the default path that checks only the three small tables. -/
+@[noinline] private def emitCensus (degree : Nat) : IO UInt32 := do
+  IO.eprintln s!"Computing all triples in degree {degree} and checking the adjacent comparisons."
+  (← IO.getStderr).flush
+  let rows := Runtime.input degree
+  unless Runtime.checkCells rows && Runtime.checkChanges rows do
+    IO.eprintln "FAILED in the cell counts or the adjacent scan"
+    return 1
+  for (t,value) in rows do
+    IO.println s!"{t.i},{t.j},{t.l},{value}"
+  return 0
+
 def main (args : List String) : IO UInt32 := do
   if args == ["--census"] then
-    let rows := Runtime.input 211
-    unless Runtime.checkCells rows && Runtime.checkChanges rows do
-      IO.eprintln "FAILED in the cell counts or the adjacent scan"
-      return 1
-    for (t,value) in rows do
-      IO.println s!"{t.i},{t.j},{t.l},{value}"
-    return 0
+    return ← emitCensus 211
   let short := [(25,rows25),(41,rows41),(59,rows59)]
   let all := short ++ [(211,rows211),(639,rows639)]
   let choices ← match args with
