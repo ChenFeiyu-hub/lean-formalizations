@@ -1,9 +1,35 @@
 # Proof guide
 
+**[Full paper (PDF, 68 pages)](../../papers/commutator-reversals.pdf)** · [Project overview](README.md) · [Reproduce the checks](README.md#reproduce-the-checks)
+
 This guide uses the numbering in *Reversals of commutator counts in
 symmetric groups*. Names below are relative to the namespace
 `Reversals`, unless stated otherwise. The hypotheses of each Lean
 declaration determine precisely what is proved.
+
+## From page 67 to Lean
+
+The links below follow the table on page 67 in order. Each opens the
+declaration at [commit `13dde7c1e8fa`](https://github.com/ChenFeiyu-hub/lean-formalizations/tree/13dde7c1e8fa7fe0f41c6f8f8518642619b80c12/projects/commutator-reversals),
+the revision cited in the paper. The [build and audit run](https://github.com/ChenFeiyu-hub/lean-formalizations/actions/runs/52376867375)
+used that same revision.
+
+| Lean declaration | Result or required input |
+| --- | --- |
+| [`Beads.triple`](https://github.com/ChenFeiyu-hub/lean-formalizations/blob/13dde7c1e8fa7fe0f41c6f8f8518642619b80c12/projects/commutator-reversals/Reversals/LabelFormula.lean#L116) | Labelled sum (2.2) for a specified permutation |
+| [`Trace.least`](https://github.com/ChenFeiyu-hub/lean-formalizations/blob/13dde7c1e8fa7fe0f41c6f8f8518642619b80c12/projects/commutator-reversals/Reversals/Trace.lean#L101) | Least distinguishing dimension in Proposition 2.1 |
+| [`Examples.hit211`](https://github.com/ChenFeiyu-hub/lean-formalizations/blob/13dde7c1e8fa7fe0f41c6f8f8518642619b80c12/projects/commutator-reversals/Reversals/Check211.lean#L16) | Strict comparison (1.1) in $S_{211}$ |
+| [`Runtime.six_cells`](https://github.com/ChenFeiyu-hub/lean-formalizations/blob/13dde7c1e8fa7fe0f41c6f8f8518642619b80c12/projects/commutator-reversals/Reversals/Groups.lean#L94) | What a successful six-cell check of Table 1 establishes |
+| [`Cutoff.least_dim`](https://github.com/ChenFeiyu-hub/lean-formalizations/blob/13dde7c1e8fa7fe0f41c6f8f8518642619b80c12/projects/commutator-reversals/Reversals/Budget.lean#L82) | Minimum dimension budget at odd degree |
+| [`Queries.arbitrary`](https://github.com/ChenFeiyu-hub/lean-formalizations/blob/13dde7c1e8fa7fe0f41c6f8f8518642619b80c12/projects/commutator-reversals/Reversals/Queries.lean#L145) | Optimal adaptive query cost on a fixed list |
+| [`Crossings.counts`](https://github.com/ChenFeiyu-hub/lean-formalizations/blob/13dde7c1e8fa7fe0f41c6f8f8518642619b80c12/projects/commutator-reversals/Reversals/Correspondence.lean#L94) | Number of targets given the extremal and parity bounds |
+| [`Inversion.invert`](https://github.com/ChenFeiyu-hub/lean-formalizations/blob/13dde7c1e8fa7fe0f41c6f8f8518642619b80c12/projects/commutator-reversals/Reversals/ListBound.lean#L115) | Finite inversion bound (7.3) |
+| [`Grid.arithmetic_interval`](https://github.com/ChenFeiyu-hub/lean-formalizations/blob/13dde7c1e8fa7fe0f41c6f8f8518642619b80c12/projects/commutator-reversals/Reversals/Subsequences.lean#L127) | Full range of limiting arithmetic frequencies |
+| [`Grid.law`](https://github.com/ChenFeiyu-hub/lean-formalizations/blob/13dde7c1e8fa7fe0f41c6f8f8518642619b80c12/projects/commutator-reversals/Reversals/Halves.lean#L115) | Count law under the discrepancy bounds in (B.3) |
+| [`Grid.pair_tv`](https://github.com/ChenFeiyu-hub/lean-formalizations/blob/13dde7c1e8fa7fe0f41c6f8f8518642619b80c12/projects/commutator-reversals/Reversals/JointCount.lean#L29) | Joint count law under the bounded tests in Appendix B |
+| [`Numerics.percentages`](https://github.com/ChenFeiyu-hub/lean-formalizations/blob/13dde7c1e8fa7fe0f41c6f8f8518642619b80c12/projects/commutator-reversals/Reversals/Numbers.lean#L44) | Bounds on the two constants in (1.9) that give 7.10% and 9.57% |
+| [`Sampling.fourth_lower`](https://github.com/ChenFeiyu-hub/lean-formalizations/blob/13dde7c1e8fa7fe0f41c6f8f8518642619b80c12/projects/commutator-reversals/Reversals/Affinity.lean#L110) | Lower bound for distinguishing two periods given a Hellinger bound |
+| [`Sampling.window_bound`](https://github.com/ChenFeiyu-hub/lean-formalizations/blob/13dde7c1e8fa7fe0f41c6f8f8518642619b80c12/projects/commutator-reversals/Reversals/Window.lean#L48) | Sampling error bound given deterministic inversion |
 
 ## 1. What is counted
 

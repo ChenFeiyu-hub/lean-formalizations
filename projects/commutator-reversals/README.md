@@ -2,7 +2,12 @@
 
 *Extremal cycle types, Poisson limits and statistical recovery*
 
-Feiyu Chen · Lean 4.19.0 · [MIT](../../LICENSE)
+Feiyu Chen · Lean 4.19.0 · [Code license (MIT)](../../LICENSE)
+
+**[Read the paper (PDF, 68 pages)](../../papers/commutator-reversals.pdf)** · [Download PDF](https://github.com/ChenFeiyu-hub/lean-formalizations/raw/refs/heads/main/papers/commutator-reversals.pdf) · [Proof guide](GUIDE.md) · [Reproduce the checks](#reproduce-the-checks)
+
+The [page 67 index](GUIDE.md#from-page-67-to-lean) links the paper’s
+14 listed declarations to the [source revision cited in the paper](https://github.com/ChenFeiyu-hub/lean-formalizations/tree/13dde7c1e8fa7fe0f41c6f8f8518642619b80c12/projects/commutator-reversals).
 
 For a fixed permutation $\sigma$ in $S_n$ let $F_n(\sigma)$ be the
 number of ordered pairs $(x,y)$ with $xyx^{-1}y^{-1}=\sigma$.
